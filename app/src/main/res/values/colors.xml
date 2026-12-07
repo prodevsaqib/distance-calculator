@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#F4F7FA</color>
+    <color name="card">#FFFFFF</color>
+    <color name="text">#10202E</color>
+    <color name="text_soft">#546475</color>
+    <color name="track">#DDE6EE</color>
+    <color name="accent">#007A63</color>
+    <color name="accent_start">#00B894</color>
+    <color name="accent_end">#0B6FC2</color>
+    <color name="disabled_text">#6F7F8E</color>
+    <color name="stop">#C62839</color>
+    <color name="start">#007A63</color>
+    <bool name="light_bars">true</bool>
+</resources>
