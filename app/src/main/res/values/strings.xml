@@ -151,4 +151,5 @@
     <string name="greeting_afternoon">Good afternoon</string>
     <string name="greeting_evening">Good evening</string>
     <string name="trip_clock">%1$d:%2$02d</string>
+    <string name="message_km_place">I have travelled %1$d km. I am now near %2$s.</string>
 </resources>

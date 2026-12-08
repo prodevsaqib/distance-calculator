@@ -128,18 +128,27 @@ class TrackingService : Service(), LocationListener {
     }
 
     private fun announce(alert: TripAlerts.Alert, location: Location) {
-        val text = when (alert) {
-            is TripAlerts.Alert.Distance -> getString(R.string.message_km, alert.km, coordinates(location))
-            is TripAlerts.Alert.Arrived -> getString(R.string.message_arrived, alert.place, counter.meters / 1000)
+        if (alert is TripAlerts.Alert.Distance) {
+            thread {
+                val place = PlaceName.lookup(this, location.latitude, location.longitude)
+                val text = if (place != null) getString(R.string.message_km_place, alert.km, place)
+                else getString(R.string.message_km, alert.km, coordinates(location))
+                handler.post { if (isRunning) share(text) }
+            }
+            return
         }
+        alert as TripAlerts.Alert.Arrived
+        share(getString(R.string.message_arrived, alert.place, counter.meters / 1000))
+        store.reached = alert.place
+        if (settings.autoTrip) handler.post { stopSelf() }
+    }
+
+    /** Saves the message for the Messages screen and tells the person it is ready to send. */
+    private fun share(text: String) {
         val messages = MessageStore(this)
         messages.latest = text
         if (messages.numbers.isNotEmpty()) {
             notifyAlert(ALERT_ID, getString(R.string.alert_title), text, MessagesActivity::class.java)
-        }
-        if (alert is TripAlerts.Alert.Arrived) {
-            store.reached = alert.place
-            if (settings.autoTrip) handler.post { stopSelf() }
         }
     }
 
