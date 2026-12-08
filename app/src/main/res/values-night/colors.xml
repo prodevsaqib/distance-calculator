@@ -1,15 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="bg">#0C141C</color>
-    <color name="card">#16222D</color>
-    <color name="text">#F1F6FA</color>
-    <color name="text_soft">#A3B3C2</color>
-    <color name="track">#22323F</color>
+    <color name="bg">#0B1218</color>
+    <color name="card">#141F29</color>
+    <color name="stroke">#223140</color>
+    <color name="text">#EEF4F9</color>
+    <color name="text_soft">#9FB0C0</color>
+    <color name="track">#223140</color>
     <color name="accent">#2BD4AE</color>
+    <color name="accent_soft">#262BD4AE</color>
     <color name="accent_start">#2BD4AE</color>
     <color name="accent_end">#3D9BF0</color>
     <color name="disabled_text">#8294A5</color>
-    <color name="stop">#C62839</color>
-    <color name="start">#007A63</color>
+    <color name="stop">#D02E44</color>
+    <color name="stop_dark">#A81E33</color>
+    <color name="start">#00806A</color>
+    <color name="on_accent">#FFFFFF</color>
     <bool name="light_bars">false</bool>
 </resources>

@@ -15,29 +15,27 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
             android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:paddingStart="6dp"
-            android:paddingEnd="6dp">
+            android:orientation="horizontal">
+
+            <ImageButton
+                android:id="@+id/back"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="@drawable/tile"
+                android:contentDescription="@string/back"
+                android:src="@drawable/ic_back" />
 
             <TextView
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
+                android:layout_marginStart="14dp"
                 android:layout_weight="1"
                 android:fontFamily="sans-serif-medium"
                 android:text="@string/settings"
                 android:textColor="@color/text"
                 android:textSize="24sp" />
-
-            <Button
-                android:id="@+id/back"
-                style="?android:attr/borderlessButtonStyle"
-                android:layout_width="wrap_content"
-                android:layout_height="48dp"
-                android:text="@string/back"
-                android:textAllCaps="false"
-                android:textColor="@color/accent"
-                android:textSize="16sp" />
         </LinearLayout>
 
         <TextView

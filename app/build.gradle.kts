@@ -11,8 +11,8 @@ android {
         applicationId = "com.saqib.distancetracker"
         minSdk = 26
         targetSdk = 35
-        versionCode = 14
-        versionName = "3.6"
+        versionCode = 15
+        versionName = "4.0"
     }
     buildTypes {
         release {

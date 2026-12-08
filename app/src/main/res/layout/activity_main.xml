@@ -9,168 +9,184 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:gravity="center_horizontal"
         android:orientation="vertical"
-        android:padding="24dp">
+        android:paddingStart="18dp"
+        android:paddingTop="20dp"
+        android:paddingEnd="18dp"
+        android:paddingBottom="20dp">
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginStart="6dp"
+            android:fontFamily="sans-serif-medium"
+            android:letterSpacing="0.06"
+            android:text="@string/tagline"
+            android:textAllCaps="true"
+            android:textColor="@color/accent"
+            android:textSize="12sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="6dp"
+            android:layout_marginTop="2dp"
             android:fontFamily="sans-serif-medium"
             android:text="@string/app_name"
             android:textColor="@color/text"
-            android:textSize="24sp" />
+            android:textSize="28sp" />
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:background="@drawable/card"
+            android:layout_marginTop="14dp"
             android:orientation="horizontal">
-
-            <Button
-                android:id="@+id/routes"
-                style="?android:attr/borderlessButtonStyle"
-                android:layout_width="0dp"
-                android:layout_height="48dp"
-                android:layout_weight="1"
-                android:text="@string/routes"
-                android:textAllCaps="false"
-                android:textColor="@color/accent"
-                android:textSize="14sp" />
-
-            <Button
-                android:id="@+id/messages"
-                style="?android:attr/borderlessButtonStyle"
-                android:layout_width="0dp"
-                android:layout_height="48dp"
-                android:layout_weight="1"
-                android:text="@string/messages"
-                android:textAllCaps="false"
-                android:textColor="@color/accent"
-                android:textSize="14sp" />
 
             <Button
                 android:id="@+id/dashboard"
-                style="?android:attr/borderlessButtonStyle"
-                android:layout_width="0dp"
-                android:layout_height="48dp"
-                android:layout_weight="1"
-                android:text="@string/dashboard"
-                android:textAllCaps="false"
-                android:textColor="@color/accent"
-                android:textSize="14sp" />
-        </LinearLayout>
+                style="@style/Tile"
+                android:drawableTop="@drawable/ic_dashboard"
+                android:text="@string/dashboard" />
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:background="@drawable/card"
-            android:orientation="horizontal">
+            <Button
+                android:id="@+id/routes"
+                style="@style/Tile"
+                android:drawableTop="@drawable/ic_route"
+                android:text="@string/routes" />
+
+            <Button
+                android:id="@+id/messages"
+                style="@style/Tile"
+                android:drawableTop="@drawable/ic_chat"
+                android:text="@string/messages" />
 
             <Button
                 android:id="@+id/history"
-                style="?android:attr/borderlessButtonStyle"
-                android:layout_width="0dp"
-                android:layout_height="48dp"
-                android:layout_weight="1"
-                android:text="@string/history"
-                android:textAllCaps="false"
-                android:textColor="@color/accent"
-                android:textSize="14sp" />
+                style="@style/Tile"
+                android:drawableTop="@drawable/ic_history"
+                android:text="@string/history" />
 
             <Button
                 android:id="@+id/settings"
-                style="?android:attr/borderlessButtonStyle"
-                android:layout_width="0dp"
-                android:layout_height="48dp"
-                android:layout_weight="1"
-                android:text="@string/settings"
-                android:textAllCaps="false"
-                android:textColor="@color/accent"
-                android:textSize="14sp" />
+                style="@style/Tile"
+                android:drawableTop="@drawable/ic_settings"
+                android:text="@string/settings" />
         </LinearLayout>
 
-        <Space
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="24dp"
-            android:layout_weight="1" />
-
-        <FrameLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content">
-
-            <com.saqib.distancetracker.RingView
-                android:id="@+id/ring"
-                android:layout_width="280dp"
-                android:layout_height="280dp"
-                android:layout_gravity="center" />
-
-            <LinearLayout
-                android:layout_width="200dp"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:gravity="center_horizontal"
-                android:orientation="vertical">
-
-                <TextView
-                    android:id="@+id/distance"
-                    android:layout_width="match_parent"
-                    android:layout_height="80dp"
-                    android:autoSizeMaxTextSize="64dp"
-                    android:autoSizeMinTextSize="24dp"
-                    android:autoSizeTextType="uniform"
-                    android:fontFamily="sans-serif-medium"
-                    android:gravity="center"
-                    android:maxLines="1"
-                    android:textColor="@color/text" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/unit_km"
-                    android:textColor="@color/text_soft"
-                    android:textSize="20sp" />
-
-                <TextView
-                    android:id="@+id/live_speed"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:fontFamily="sans-serif-medium"
-                    android:textColor="@color/accent"
-                    android:textSize="20sp"
-                    android:visibility="gone" />
-            </LinearLayout>
-        </FrameLayout>
-
-        <TextView
-            android:id="@+id/status"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:accessibilityLiveRegion="polite"
-            android:fontFamily="sans-serif-medium"
+            android:layout_height="0dp"
+            android:layout_marginStart="5dp"
+            android:layout_marginTop="12dp"
+            android:layout_marginEnd="5dp"
+            android:layout_weight="1"
+            android:background="@drawable/card"
             android:gravity="center"
-            android:textColor="@color/accent"
-            android:textSize="18sp" />
+            android:minHeight="380dp"
+            android:orientation="vertical"
+            android:padding="20dp">
 
-        <Space
-            android:layout_width="match_parent"
-            android:layout_height="24dp"
-            android:layout_weight="1" />
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <com.saqib.distancetracker.RingView
+                    android:id="@+id/ring"
+                    android:layout_width="260dp"
+                    android:layout_height="260dp"
+                    android:layout_gravity="center" />
+
+                <LinearLayout
+                    android:layout_width="190dp"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif-medium"
+                        android:letterSpacing="0.06"
+                        android:text="@string/this_trip"
+                        android:textAllCaps="true"
+                        android:textColor="@color/text_soft"
+                        android:textSize="12sp" />
+
+                    <TextView
+                        android:id="@+id/distance"
+                        android:layout_width="match_parent"
+                        android:layout_height="76dp"
+                        android:autoSizeMaxTextSize="62dp"
+                        android:autoSizeMinTextSize="24dp"
+                        android:autoSizeTextType="uniform"
+                        android:fontFamily="sans-serif-medium"
+                        android:gravity="center"
+                        android:maxLines="1"
+                        android:textColor="@color/text" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/unit_km"
+                        android:textColor="@color/text_soft"
+                        android:textSize="18sp" />
+
+                    <TextView
+                        android:id="@+id/live_speed"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:background="@drawable/chip"
+                        android:fontFamily="sans-serif-medium"
+                        android:paddingStart="12dp"
+                        android:paddingTop="4dp"
+                        android:paddingEnd="12dp"
+                        android:paddingBottom="4dp"
+                        android:textColor="@color/accent"
+                        android:textSize="16sp"
+                        android:visibility="gone" />
+                </LinearLayout>
+            </FrameLayout>
+
+            <TextView
+                android:id="@+id/status"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:accessibilityLiveRegion="polite"
+                android:fontFamily="sans-serif-medium"
+                android:gravity="center"
+                android:textColor="@color/accent"
+                android:textSize="16sp" />
+        </LinearLayout>
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginStart="5dp"
+            android:layout_marginTop="10dp"
+            android:layout_marginEnd="5dp"
             android:background="@drawable/card"
+            android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:padding="20dp">
+            android:paddingStart="18dp"
+            android:paddingTop="16dp"
+            android:paddingEnd="20dp"
+            android:paddingBottom="16dp">
+
+            <ImageView
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:background="@drawable/chip"
+                android:importantForAccessibility="no"
+                android:padding="8dp"
+                android:src="@drawable/ic_today" />
 
             <TextView
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
+                android:layout_marginStart="14dp"
                 android:layout_weight="1"
                 android:text="@string/today"
                 android:textColor="@color/text_soft"
@@ -188,45 +204,53 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
+            android:layout_marginStart="5dp"
+            android:layout_marginTop="14dp"
+            android:layout_marginEnd="5dp"
             android:orientation="horizontal">
 
             <Button
                 android:id="@+id/start"
                 android:layout_width="0dp"
-                android:layout_height="64dp"
+                android:layout_height="62dp"
                 android:layout_marginEnd="6dp"
                 android:layout_weight="1"
                 android:background="@drawable/button_start"
+                android:drawableStart="@drawable/ic_play"
                 android:fontFamily="sans-serif-medium"
+                android:paddingStart="28dp"
+                android:paddingEnd="28dp"
                 android:stateListAnimator="@null"
                 android:text="@string/start"
                 android:textAllCaps="false"
                 android:textColor="@color/button_text"
-                android:textSize="20sp" />
+                android:textSize="19sp" />
 
             <Button
                 android:id="@+id/stop"
                 android:layout_width="0dp"
-                android:layout_height="64dp"
+                android:layout_height="62dp"
                 android:layout_marginStart="6dp"
                 android:layout_weight="1"
                 android:background="@drawable/button_stop"
+                android:drawableStart="@drawable/ic_stop"
                 android:fontFamily="sans-serif-medium"
+                android:paddingStart="28dp"
+                android:paddingEnd="28dp"
                 android:stateListAnimator="@null"
                 android:text="@string/stop"
                 android:textAllCaps="false"
                 android:textColor="@color/button_text"
-                android:textSize="20sp" />
+                android:textSize="19sp" />
         </LinearLayout>
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
+            android:layout_marginTop="14dp"
             android:gravity="center"
             android:text="@string/privacy"
             android:textColor="@color/text_soft"
-            android:textSize="13sp" />
+            android:textSize="12sp" />
     </LinearLayout>
 </ScrollView>

@@ -3,10 +3,10 @@
     <item>
         <selector>
             <item android:state_enabled="false">
-                <shape><solid android:color="@color/track" /><corners android:radius="32dp" /></shape>
+                <shape><solid android:color="@color/track" /><corners android:radius="20dp" /></shape>
             </item>
             <item>
-                <shape><solid android:color="@color/start" /><corners android:radius="32dp" /></shape>
+                <shape><gradient android:angle="0" android:endColor="@color/accent_start" android:startColor="@color/start" /><corners android:radius="20dp" /></shape>
             </item>
         </selector>
     </item>
