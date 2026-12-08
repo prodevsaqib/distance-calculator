@@ -143,4 +143,12 @@
     <string name="live_speed">%1$.0f km/h</string>
     <string name="tagline">Ride and walk tracker</string>
     <string name="this_trip">This trip</string>
+    <string name="unit_kilometres">kilometres</string>
+    <string name="label_speed">Speed</string>
+    <string name="label_time">Time</string>
+    <string name="label_today">Today</string>
+    <string name="greeting_morning">Good morning</string>
+    <string name="greeting_afternoon">Good afternoon</string>
+    <string name="greeting_evening">Good evening</string>
+    <string name="trip_clock">%1$d:%2$02d</string>
 </resources>

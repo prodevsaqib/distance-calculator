@@ -30,6 +30,13 @@ class MainActivity : Activity() {
     private lateinit var stop: Button
     private lateinit var store: TripStore
     private var askedBattery = false
+    private val ticker = object : android.os.Handler(android.os.Looper.getMainLooper()), Runnable {
+        // Moves the trip clock on even when no GPS reading arrives.
+        override fun run() {
+            if (TrackingService.isRunning) render()
+            postDelayed(this, 30_000L)
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -54,9 +61,16 @@ class MainActivity : Activity() {
         findViewById<Button>(R.id.history).setOnClickListener {
             startActivity(Intent(this, HistoryActivity::class.java))
         }
-        findViewById<Button>(R.id.settings).setOnClickListener {
+        findViewById<View>(R.id.settings).setOnClickListener {
             startActivity(Intent(this, SettingsActivity::class.java))
         }
+        findViewById<TextView>(R.id.greeting).setText(
+            when (java.time.LocalTime.now().hour) {
+                in 5..11 -> R.string.greeting_morning
+                in 12..16 -> R.string.greeting_afternoon
+                else -> R.string.greeting_evening
+            }
+        )
         stop.setOnClickListener {
             if (TrackingService.isRunning) TrackingService.stop(this) else store.finish(this)
             render()
@@ -68,11 +82,13 @@ class MainActivity : Activity() {
         TrackingService.onChange = { render() }
         AutoTrip.register(this)
         render()
+        ticker.run()
         showCrash()
     }
 
     override fun onStop() {
         TrackingService.onChange = null
+        ticker.removeCallbacksAndMessages(null)
         super.onStop()
     }
 
@@ -176,11 +192,12 @@ class MainActivity : Activity() {
         today.text = getString(R.string.km, store.todayMeters / 1000)
         keepScreenOn(running)
         findViewById<TextView>(R.id.live_speed).apply {
-            visibility = if (running) View.VISIBLE else View.GONE
             // A speed older than 10 s means the phone has stopped moving or lost GPS.
             val fresh = SystemClock.elapsedRealtime() - TrackingService.lastFixAt < 10_000
-            text = getString(R.string.live_speed, if (fresh) TrackingService.speedMps * 3.6f else 0f)
+            text = getString(R.string.live_speed, if (running && fresh) TrackingService.speedMps * 3.6f else 0f)
         }
+        val minutes = ((if (running) SystemClock.elapsedRealtime() - TrackingService.startedAt else store.tripMs) / 60_000).toInt()
+        findViewById<TextView>(R.id.trip_time).text = getString(R.string.trip_clock, minutes / 60, minutes % 60)
         ring.active = running && gpsOn
         start.isEnabled = !running
         stop.isEnabled = running || store.active

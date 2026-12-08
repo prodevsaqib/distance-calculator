@@ -4,7 +4,7 @@ An Android app that counts your travel distance between Start and Stop, with the
 
 ## Install
 
-1. On your phone, open [DistanceTracker-4.0.apk](https://github.com/prodevsaqib/distance-calculator/raw/main/apk/DistanceTracker-4.0.apk) to download it. Every version is kept in the [apk folder](https://github.com/prodevsaqib/distance-calculator/tree/main/apk).
+1. On your phone, open [DistanceTracker-4.1.apk](https://github.com/prodevsaqib/distance-calculator/raw/main/apk/DistanceTracker-4.1.apk) to download it. Every version is kept in the [apk folder](https://github.com/prodevsaqib/distance-calculator/tree/main/apk).
 2. Open the file. If Android asks, allow installing apps from your browser or file manager.
 3. If Play Protect warns you, tap **More details**, then **Install anyway**. The app isn't from the Play Store, so this warning is expected.
 
