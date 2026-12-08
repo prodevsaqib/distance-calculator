@@ -140,4 +140,5 @@
     <string name="autostart_open">Open auto-start settings</string>
     <string name="autostart_note">Infinix, Tecno, itel, Xiaomi, Oppo, Vivo and similar phones also need auto-start turned on, or they stop the trip when the screen turns off.</string>
     <string name="autostart_steps">Turn on Distance Tracker here (Auto-start, Auto-launch or Run in background).</string>
+    <string name="live_speed">%1$.0f km/h</string>
 </resources>

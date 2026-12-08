@@ -14,6 +14,8 @@ import android.content.pm.PackageManager
 import android.location.LocationManager
 import android.os.Build
 import android.os.Bundle
+import android.os.SystemClock
+import android.view.View
 import android.provider.Settings
 import android.widget.Button
 import android.widget.TextView
@@ -173,6 +175,12 @@ class MainActivity : Activity() {
         distance.text = getString(R.string.number, store.tripMeters / 1000)
         today.text = getString(R.string.km, store.todayMeters / 1000)
         keepScreenOn(running)
+        findViewById<TextView>(R.id.live_speed).apply {
+            visibility = if (running) View.VISIBLE else View.GONE
+            // A speed older than 10 s means the phone has stopped moving or lost GPS.
+            val fresh = SystemClock.elapsedRealtime() - TrackingService.lastFixAt < 10_000
+            text = getString(R.string.live_speed, if (fresh) TrackingService.speedMps * 3.6f else 0f)
+        }
         ring.active = running && gpsOn
         start.isEnabled = !running
         stop.isEnabled = running || store.active

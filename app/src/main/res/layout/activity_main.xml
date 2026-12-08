@@ -132,6 +132,16 @@
                     android:text="@string/unit_km"
                     android:textColor="@color/text_soft"
                     android:textSize="20sp" />
+
+                <TextView
+                    android:id="@+id/live_speed"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:fontFamily="sans-serif-medium"
+                    android:textColor="@color/accent"
+                    android:textSize="20sp"
+                    android:visibility="gone" />
             </LinearLayout>
         </FrameLayout>
 
