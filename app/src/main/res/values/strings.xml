@@ -135,4 +135,9 @@
     <string name="trip_short">%1$.2f km (bike %2$.2f, walking %3$.2f), %4$d min</string>
     <string name="no_trips_today">No trips yet today.</string>
     <string name="battery_steps">Find Distance Tracker in the list and choose Not optimised or Unrestricted.</string>
+    <string name="autostart_title">Your phone stopped the trip</string>
+    <string name="autostart_message">Your phone\'s battery manager closed the app with the screen off. To stop this:\n\n1. Open auto-start settings and turn on Distance Tracker (Auto-start, Auto-launch or Run in background).\n2. In recent apps, lock Distance Tracker (pull its card down or tap the lock), and don\'t clear it while riding.</string>
+    <string name="autostart_open">Open auto-start settings</string>
+    <string name="autostart_note">Infinix, Tecno, itel, Xiaomi, Oppo, Vivo and similar phones also need auto-start turned on, or they stop the trip when the screen turns off.</string>
+    <string name="autostart_steps">Turn on Distance Tracker here (Auto-start, Auto-launch or Run in background).</string>
 </resources>

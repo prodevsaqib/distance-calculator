@@ -110,6 +110,20 @@ class MainActivity : Activity() {
 
     private fun askBattery() = openBatterySettings(this)
 
+    private var offeredAutoStart = false
+
+    /** Once per app opening: the phone stopped the trip, so point to its own auto-start screen. */
+    private fun offerAutoStart() {
+        if (offeredAutoStart) return
+        offeredAutoStart = true
+        AlertDialog.Builder(this)
+            .setTitle(R.string.autostart_title)
+            .setMessage(R.string.autostart_message)
+            .setPositiveButton(R.string.autostart_open) { _, _ -> openAutoStart(this) }
+            .setNegativeButton(R.string.not_now, null)
+            .show()
+    }
+
     private fun showCrash() {
         val crash = Diagnostics.crash(this) ?: return
         AlertDialog.Builder(this)
@@ -151,7 +165,10 @@ class MainActivity : Activity() {
             }
         )
         if (!running && store.active) {
-            Diagnostics.lastExit(this)?.let { status.text = getString(R.string.paused_because, getString(it)) }
+            Diagnostics.lastExit(this)?.let {
+                status.text = getString(R.string.paused_because, getString(it))
+                if (it == R.string.exit_stopped || it == R.string.exit_battery) offerAutoStart()
+            }
         }
         distance.text = getString(R.string.number, store.tripMeters / 1000)
         today.text = getString(R.string.km, store.todayMeters / 1000)

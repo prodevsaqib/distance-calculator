@@ -38,6 +38,7 @@ class SettingsActivity : Activity() {
         autoTrip.isChecked = settings.autoTrip
         findViewById<View>(R.id.back).setOnClickListener { finish() }
         findViewById<View>(R.id.battery).setOnClickListener { askBattery() }
+        findViewById<View>(R.id.autostart).setOnClickListener { openAutoStart(this) }
         autoTrip.setOnClickListener {
             settings.autoTrip = autoTrip.isChecked
             if (autoTrip.isChecked && !AutoTrip.allowed(this)) askLocation() else AutoTrip.register(this)
