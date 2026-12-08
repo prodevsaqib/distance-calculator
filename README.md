@@ -1,0 +1,25 @@
+# Distance Tracker
+
+An Android app that counts your travel distance between Start and Stop, with the bike and walking distance split. The live speed, today's trips, routes with traffic alerts, and WhatsApp updates are on separate screens.
+
+## Install
+
+1. On your phone, open the [latest release](https://github.com/prodevsaqib/distance-calculator/releases/latest) and download `DistanceTracker.apk`.
+2. Open the file. If Android asks, allow installing apps from your browser or file manager.
+3. If Play Protect warns you, tap **More details**, then **Install anyway**. The app isn't from the Play Store, so this warning is expected.
+
+New versions install over the old one, and your trips stay saved.
+
+## Keep it counting with the screen off
+
+- When you press Start, choose **Allow** in the battery popup.
+- In Settings, tap **Open auto-start settings** and turn Distance Tracker on.
+- In recent apps, lock Distance Tracker so it isn't cleared.
+
+## Build
+
+You need JDK 17 and the Android SDK (platform 35). Then run:
+
+```
+gradlew assembleRelease
+```
