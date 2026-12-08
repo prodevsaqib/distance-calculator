@@ -71,6 +71,7 @@ class MainActivity : Activity() {
                 else -> R.string.greeting_evening
             }
         )
+        checkForUpdate()
         stop.setOnClickListener {
             if (TrackingService.isRunning) TrackingService.stop(this) else store.finish(this)
             render()
@@ -127,6 +128,28 @@ class MainActivity : Activity() {
     }
 
     private fun askBattery() = openBatterySettings(this)
+
+    /** Shows a banner when a newer version is on GitHub. Checked once each time the app opens. */
+    private fun checkForUpdate() {
+        val info = packageManager.getPackageInfo(packageName, 0)
+        @Suppress("DEPRECATION") // versionCode is the only one on Android 8.
+        val installed = if (Build.VERSION.SDK_INT >= 28) info.longVersionCode.toInt() else info.versionCode
+        kotlin.concurrent.thread {
+            val update = Updates.check(installed)
+            runOnUiThread { if (!isDestroyed) showUpdate(update) }
+        }
+    }
+
+    private fun showUpdate(update: Update?) {
+        val banner = findViewById<View>(R.id.update_banner)
+        banner.visibility = if (update == null) View.GONE else View.VISIBLE
+        update ?: return
+        findViewById<TextView>(R.id.update_text).text = getString(R.string.update_available, update.name)
+        findViewById<View>(R.id.update_go).setOnClickListener {
+            toast(R.string.update_steps)
+            Updates.download(this, update)
+        }
+    }
 
     private var offeredAutoStart = false
 
